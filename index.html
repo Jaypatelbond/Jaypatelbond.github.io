@@ -55,25 +55,37 @@
         "https://github.com/Jaypatelbond",
         "https://linkedin.com/in/jaypatelbond",
         "https://twitter.com/Jaypatelbond",
-        "https://medium.com/@jaypatelbond"
+        "https://medium.com/@jaypatelbond",
+        "https://stackoverflow.com/users/9389209/jay-patel"
       ],
+      "alumniOf": [
+        { "@type": "CollegeOrUniversity", "name": "Indian Institute of Technology Patna" },
+        { "@type": "CollegeOrUniversity", "name": "Rajasthan Technical University" }
+      ],
+      "hasCredential": {
+        "@type": "EducationalOccupationalCredential",
+        "name": "AWS Certified Cloud Practitioner (CLF-C02)",
+        "credentialCategory": "certification",
+        "recognizedBy": { "@type": "Organization", "name": "Amazon Web Services" }
+      },
       "knowsAbout": ["Android Development", "Kotlin", "Jetpack Compose", "Cloud Solutions", "Software Engineering"]
     }
     </script>
 
     <!-- Favicon -->
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
     <link rel="icon" href="assets/img/favicon.png" type="image/png" sizes="16x16">
+    <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
         rel="stylesheet">
 
     <!-- Icons -->
     <link href='https://cdn.jsdelivr.net/npm/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
     <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
 
     <!-- Styles -->
@@ -81,9 +93,10 @@
 </head>
 
 <body>
+    <a href="#about" class="skip-link">Skip to content</a>
     <header class="l-header" id="header">
-        <nav class="nav container">
-            <a href="index.html" class="nav__logo">JP</a>
+        <nav class="nav container" aria-label="Main">
+            <a href="#home" class="nav__logo" aria-label="Jay Patel, back to top">JP</a>
 
             <div class="nav__menu" id="nav-menu">
                 <ul class="nav__list">
@@ -97,12 +110,12 @@
             </div>
 
             <div class="nav__actions">
-                <div class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
-                    <i class='bx bx-moon' id="theme-icon"></i>
-                </div>
-                <div class="nav__toggle" id="nav-toggle">
-                    <i class='bx bx-menu'></i>
-                </div>
+                <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle light mode">
+                    <i class='bx bx-moon' id="theme-icon" aria-hidden="true"></i>
+                </button>
+                <button type="button" class="nav__toggle" id="nav-toggle" aria-label="Open menu" aria-controls="nav-menu" aria-expanded="false">
+                    <i class='bx bx-menu' aria-hidden="true"></i>
+                </button>
             </div>
         </nav>
     </header>
@@ -144,40 +157,40 @@
                 </div>
 
                 <div class="hero__social">
-                    <a href="https://www.facebook.com/Jaypatelbond/" target="_blank" class="hero__social-link"
+                    <a href="https://www.facebook.com/Jaypatelbond/" target="_blank" rel="noopener noreferrer" class="hero__social-link"
                         aria-label="Facebook">
-                        <i class="fa fa-facebook"></i>
+                        <i class='bx bxl-facebook' aria-hidden="true"></i>
                     </a>
-                    <a href="https://www.twitter.com/Jaypatelbond/" target="_blank" class="hero__social-link"
+                    <a href="https://www.twitter.com/Jaypatelbond/" target="_blank" rel="noopener noreferrer" class="hero__social-link"
                         aria-label="Twitter">
-                        <i class="fa fa-twitter"></i>
+                        <i class='bx bxl-twitter' aria-hidden="true"></i>
                     </a>
-                    <a href="https://linkedin.com/in/jaypatelbond/" target="_blank" class="hero__social-link"
+                    <a href="https://linkedin.com/in/jaypatelbond/" target="_blank" rel="noopener noreferrer" class="hero__social-link"
                         aria-label="LinkedIn">
-                        <i class="fa fa-linkedin"></i>
+                        <i class='bx bxl-linkedin' aria-hidden="true"></i>
                     </a>
-                    <a href="https://www.instagram.com/Jaypatelbond/" target="_blank" class="hero__social-link"
+                    <a href="https://www.instagram.com/Jaypatelbond/" target="_blank" rel="noopener noreferrer" class="hero__social-link"
                         aria-label="Instagram">
-                        <i class="fa fa-instagram"></i>
+                        <i class='bx bxl-instagram' aria-hidden="true"></i>
                     </a>
-                    <a href="https://github.com/Jaypatelbond/" target="_blank" class="hero__social-link"
+                    <a href="https://github.com/Jaypatelbond/" target="_blank" rel="noopener noreferrer" class="hero__social-link"
                         aria-label="GitHub">
-                        <i class="fa fa-github"></i>
+                        <i class='bx bxl-github' aria-hidden="true"></i>
                     </a>
-                    <a href="https://medium.com/@Jaypatelbond/" target="_blank" class="hero__social-link"
+                    <a href="https://medium.com/@Jaypatelbond/" target="_blank" rel="noopener noreferrer" class="hero__social-link"
                         aria-label="Medium">
-                        <i class="fa fa-medium"></i>
+                        <i class='bx bxl-medium' aria-hidden="true"></i>
                     </a>
-                    <a href="https://stackoverflow.com/users/9389209/jay-patel" target="_blank"
+                    <a href="https://stackoverflow.com/users/9389209/jay-patel" target="_blank" rel="noopener noreferrer"
                         class="hero__social-link" aria-label="Stack Overflow">
-                        <i class="fa fa-stack-overflow"></i>
+                        <i class='bx bxl-stack-overflow' aria-hidden="true"></i>
                     </a>
                 </div>
 
                 <div class="hero__visual">
                     <div class="hero__avatar-container">
                         <div class="hero__avatar-glow"></div>
-                        <img src="assets/img/profile.jpeg" alt="Jay Patel" class="hero__avatar">
+                        <img src="assets/img/profile.jpeg" alt="Jay Patel" class="hero__avatar" width="480" height="658" fetchpriority="high">
                     </div>
 
                     <!-- Floating Tech Icons -->
@@ -197,7 +210,7 @@
                 <div class="about__grid">
                     <div class="about__card about__card--full">
                         <h3 class="about__subtitle">I'm Jay Patel</h3>
-                        <p class="about__position">Senior Android Engineer <a href="https://target.com/" target="_blank"
+                        <p class="about__position">Senior Android Engineer <a href="https://target.com/" target="_blank" rel="noopener noreferrer"
                                 class="about__company">@Target</a></p>
                         <p class="about__text">
                             I am a Senior Android Engineer with 7+ years of experience building and evolving high-impact,
@@ -375,7 +388,7 @@
                 </div>
 
                 <div class="blog__view-more">
-                    <a href="https://medium.com/@Jaypatelbond" target="_blank" class="btn btn--outline">
+                    <a href="https://medium.com/@Jaypatelbond" target="_blank" rel="noopener noreferrer" class="btn btn--outline">
                         <i class='bx bxl-medium'></i>
                         View All Articles
                     </a>
@@ -505,7 +518,7 @@
                             </div>
                             <div class="project__links">
                                 <a href="https://github.com/Jaypatelbond/CountryPicker" class="project__link"
-                                    target="_blank">
+                                    target="_blank" rel="noopener noreferrer">
                                     <i class='bx bxl-github'></i> Source Code
                                 </a>
                             </div>
@@ -529,7 +542,7 @@
                             </div>
                             <div class="project__links">
                                 <a href="https://github.com/Jaypatelbond/StackSense" class="project__link"
-                                    target="_blank">
+                                    target="_blank" rel="noopener noreferrer">
                                     <i class='bx bxl-github'></i> Source Code
                                 </a>
                             </div>
@@ -551,7 +564,7 @@
                                 <span class="project__tag">MVVM</span>
                             </div>
                             <div class="project__links">
-                                <a href="https://github.com/Jaypatelbond/Popcorn" class="project__link" target="_blank">
+                                <a href="https://github.com/Jaypatelbond/Popcorn" class="project__link" target="_blank" rel="noopener noreferrer">
                                     <i class='bx bxl-github'></i> Source Code
                                 </a>
                             </div>
@@ -574,7 +587,7 @@
                             </div>
                             <div class="project__links">
                                 <a href="https://github.com/Jaypatelbond/ocpp-kotlin" class="project__link"
-                                    target="_blank">
+                                    target="_blank" rel="noopener noreferrer">
                                     <i class='bx bxl-github'></i> Source Code
                                 </a>
                             </div>
@@ -597,7 +610,7 @@
                             </div>
                             <div class="project__links">
                                 <a href="https://github.com/Jaypatelbond/Encrypted-Shared-Preferences"
-                                    class="project__link" target="_blank">
+                                    class="project__link" target="_blank" rel="noopener noreferrer">
                                     <i class='bx bxl-github'></i> Source Code
                                 </a>
                             </div>
@@ -620,7 +633,7 @@
                             </div>
                             <div class="project__links">
                                 <a href="https://github.com/Jaypatelbond/Android-DataStore-Tink-Migration"
-                                    class="project__link" target="_blank">
+                                    class="project__link" target="_blank" rel="noopener noreferrer">
                                     <i class='bx bxl-github'></i> Source Code
                                 </a>
                             </div>
@@ -629,7 +642,7 @@
                 </div>
 
                 <div class="projects__view-more">
-                    <a href="https://github.com/Jaypatelbond" target="_blank" class="btn btn--outline">
+                    <a href="https://github.com/Jaypatelbond" target="_blank" rel="noopener noreferrer" class="btn btn--outline">
                         <i class='bx bxl-github'></i>
                         View All Projects
                     </a>
@@ -672,21 +685,21 @@
                                     <div class="contact__card-data">
                                         <h4>LinkedIn</h4>
                                         <a href="https://linkedin.com/in/jaypatelbond/"
-                                            target="_blank">@jaypatelbond</a>
+                                            target="_blank" rel="noopener noreferrer">@jaypatelbond</a>
                                     </div>
                                 </div>
                                 <div class="contact__card">
                                     <div class="contact__card-icon"><i class='bx bxl-github'></i></div>
                                     <div class="contact__card-data">
                                         <h4>GitHub</h4>
-                                        <a href="https://github.com/Jaypatelbond/" target="_blank">@Jaypatelbond</a>
+                                        <a href="https://github.com/Jaypatelbond/" target="_blank" rel="noopener noreferrer">@Jaypatelbond</a>
                                     </div>
                                 </div>
                                 <div class="contact__card">
                                     <div class="contact__card-icon"><i class='bx bxl-twitter'></i></div>
                                     <div class="contact__card-data">
                                         <h4>Twitter</h4>
-                                        <a href="https://twitter.com/Jaypatelbond/" target="_blank">@Jaypatelbond</a>
+                                        <a href="https://twitter.com/Jaypatelbond/" target="_blank" rel="noopener noreferrer">@Jaypatelbond</a>
                                     </div>
                                 </div>
                             </div>
@@ -707,18 +720,22 @@
                         <h3 class="form__title">Send me a message</h3>
                         <form class="contact__form" id="contact-form">
                             <div class="form__group">
-                                <input type="text" id="name" name="name" class="contact__input" placeholder="Your Name"
+                                <label for="name" class="sr-only">Your name</label>
+                                <input type="text" id="name" name="name" autocomplete="name" class="contact__input" placeholder="Your Name"
                                     required>
                             </div>
                             <div class="form__group">
-                                <input type="email" id="email" name="email" class="contact__input"
+                                <label for="email" class="sr-only">Your email</label>
+                                <input type="email" id="email" name="email" autocomplete="email" class="contact__input"
                                     placeholder="Your Email" required>
                             </div>
                             <div class="form__group">
+                                <label for="subject" class="sr-only">Subject</label>
                                 <input type="text" id="subject" name="subject" class="contact__input"
                                     placeholder="Subject" required>
                             </div>
                             <div class="form__group">
+                                <label for="message" class="sr-only">Your message</label>
                                 <textarea id="message" name="message" class="contact__input contact__textarea"
                                     placeholder="Your Message" rows="5" required></textarea>
                             </div>
@@ -737,23 +754,23 @@
             <p class="footer__title">Jay Patel</p>
 
             <div class="footer__social">
-                <a href="https://www.facebook.com/Jaypatelbond/" target="_blank" class="footer__social-link"
-                    aria-label="Facebook"><i class="fa fa-facebook"></i></a>
-                <a href="https://www.twitter.com/Jaypatelbond/" target="_blank" class="footer__social-link"
-                    aria-label="Twitter"><i class="fa fa-twitter"></i></a>
-                <a href="https://linkedin.com/in/jaypatelbond/" target="_blank" class="footer__social-link"
-                    aria-label="LinkedIn"><i class="fa fa-linkedin"></i></a>
-                <a href="https://www.instagram.com/Jaypatelbond/" target="_blank" class="footer__social-link"
-                    aria-label="Instagram"><i class="fa fa-instagram"></i></a>
-                <a href="https://github.com/Jaypatelbond/" target="_blank" class="footer__social-link"
-                    aria-label="GitHub"><i class="fa fa-github"></i></a>
-                <a href="https://medium.com/@Jaypatelbond/" target="_blank" class="footer__social-link"
-                    aria-label="Medium"><i class="fa fa-medium"></i></a>
-                <a href="https://stackoverflow.com/users/9389209/jay-patel" target="_blank" class="footer__social-link"
-                    aria-label="Stack Overflow"><i class="fa fa-stack-overflow"></i></a>
+                <a href="https://www.facebook.com/Jaypatelbond/" target="_blank" rel="noopener noreferrer" class="footer__social-link"
+                    aria-label="Facebook"><i class='bx bxl-facebook' aria-hidden="true"></i></a>
+                <a href="https://www.twitter.com/Jaypatelbond/" target="_blank" rel="noopener noreferrer" class="footer__social-link"
+                    aria-label="Twitter"><i class='bx bxl-twitter' aria-hidden="true"></i></a>
+                <a href="https://linkedin.com/in/jaypatelbond/" target="_blank" rel="noopener noreferrer" class="footer__social-link"
+                    aria-label="LinkedIn"><i class='bx bxl-linkedin' aria-hidden="true"></i></a>
+                <a href="https://www.instagram.com/Jaypatelbond/" target="_blank" rel="noopener noreferrer" class="footer__social-link"
+                    aria-label="Instagram"><i class='bx bxl-instagram' aria-hidden="true"></i></a>
+                <a href="https://github.com/Jaypatelbond/" target="_blank" rel="noopener noreferrer" class="footer__social-link"
+                    aria-label="GitHub"><i class='bx bxl-github' aria-hidden="true"></i></a>
+                <a href="https://medium.com/@Jaypatelbond/" target="_blank" rel="noopener noreferrer" class="footer__social-link"
+                    aria-label="Medium"><i class='bx bxl-medium' aria-hidden="true"></i></a>
+                <a href="https://stackoverflow.com/users/9389209/jay-patel" target="_blank" rel="noopener noreferrer" class="footer__social-link"
+                    aria-label="Stack Overflow"><i class='bx bxl-stack-overflow' aria-hidden="true"></i></a>
             </div>
 
-            <p class="footer__copy">&copy; 2025 <a href="https://github.com/Jaypatelbond/">Jay Patel</a>. All rights
+            <p class="footer__copy">&copy; <span id="footer-year">2026</span> <a href="https://github.com/Jaypatelbond/">Jay Patel</a>. All rights
                 reserved.</p>
         </div>
     </footer>

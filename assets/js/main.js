@@ -9,14 +9,19 @@ document.addEventListener('DOMContentLoaded', () => {
     console.log('Built with ❤️ and Motion.js animations');
 
     // Motion.js Fallback Check
-    const { animate, stagger, inView, scroll, spring } = window.Motion || {};
+    // Respect the OS "reduce motion" setting: skip all decorative animation
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const { animate, stagger, inView, scroll, spring } = reduceMotion ? {} : (window.Motion || {});
 
     /*==================== 1. MOBILE MENU TOGGLE ====================*/
     const showMenu = (toggleId, navId) => {
         const toggle = document.getElementById(toggleId);
         const nav = document.getElementById(navId);
         if (toggle && nav) {
-            toggle.addEventListener('click', () => nav.classList.toggle('show'));
+            toggle.addEventListener('click', () => {
+                const isOpen = nav.classList.toggle('show');
+                toggle.setAttribute('aria-expanded', String(isOpen));
+            });
         }
     };
     showMenu('nav-toggle', 'nav-menu');
@@ -72,8 +77,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
             }
             
+            themeToggle.setAttribute('aria-pressed', String(getCurrentTheme() === 'light'));
             localStorage.setItem('theme', getCurrentTheme());
         });
+        themeToggle.setAttribute('aria-pressed', String(getCurrentTheme() === 'light'));
     }
 
     /*==================== 3. ACTIVE NAVIGATION LINK ON SCROLL ====================*/
@@ -105,8 +112,13 @@ document.addEventListener('DOMContentLoaded', () => {
         const navMenu = document.getElementById('nav-menu');
         if (navMenu) {
             navMenu.classList.remove('show');
+            document.getElementById('nav-toggle')?.setAttribute('aria-expanded', 'false');
         }
     }));
+
+    /*==================== FOOTER YEAR ====================*/
+    const yearEl = document.getElementById('footer-year');
+    if (yearEl) yearEl.textContent = new Date().getFullYear();
 
     /*==================== 4. HEADER SHADOW ON SCROLL ====================*/
     const scrollHeader = () => {
@@ -221,7 +233,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     /*==================== 15. INTERSECTION OBSERVER FALLBACK ====================*/
-    if (!animate) {
+    if (!animate && !reduceMotion) {
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
@@ -244,7 +256,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     /*==================== 7. 3D CARD TILT EFFECT ON PROJECT CARDS ====================*/
-    document.querySelectorAll('.project__card').forEach(card => {
+    if (!reduceMotion) document.querySelectorAll('.project__card').forEach(card => {
         card.addEventListener('mousemove', (e) => {
             const rect = card.getBoundingClientRect();
             const x = e.clientX - rect.left;
@@ -266,7 +278,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     /*==================== 8. MAGNETIC HOVER EFFECT ====================*/
     const magneticElements = document.querySelectorAll('.hero__social-link, .footer__social-link, .btn');
-    magneticElements.forEach(el => {
+    if (!reduceMotion) magneticElements.forEach(el => {
         el.addEventListener('mousemove', (e) => {
             const rect = el.getBoundingClientRect();
             const x = e.clientX - rect.left - rect.width / 2;
@@ -282,7 +294,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     /*==================== 9. TYPING EFFECT ====================*/
     const typingText = document.getElementById('typing-text');
-    if (typingText) {
+    if (typingText && reduceMotion) {
+        typingText.textContent = 'Senior Android Engineer';
+    } else if (typingText) {
         const roles = [
             'Senior Android Engineer',
             'Android Developer',
@@ -327,7 +341,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     /*==================== 13. PARALLAX EFFECT ON HERO IMAGE ====================*/
     const heroImage = document.querySelector('.hero__image');
-    if (heroImage) {
+    if (heroImage && !reduceMotion) {
         window.addEventListener('scroll', () => {
             const scrollY = window.scrollY;
             const heroSection = document.getElementById('home');
@@ -387,7 +401,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 });
             }
 
-            const mailtoLink = `mailto:jaypatelbond@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`)}`;
+            const mailtoLink = `mailto:Jaypatelbond7@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`)}`;
             
             setTimeout(() => {
                 window.location.href = mailtoLink;
@@ -414,36 +428,32 @@ window.addEventListener('load', () => {
     const blogContainer = document.getElementById('blog-container');
     if (!blogContainer) return;
 
-    const mediumUsername = '@jaypatelbond'; // Replace with actual username if different
+    const mediumUsername = '@jaypatelbond';
     const apiUrl = `https://api.rss2json.com/v1/api.json?rss_url=https://medium.com/feed/${mediumUsername}`;
     
-    // Fallback data if API fails or rate limited
-    const fallbackBlogs = [
-        {
-            title: "Getting Started with Jetpack Compose",
-            pubDate: "2023-10-15",
-            thumbnail: "assets/img/blog-1.jpg",
-            description: "<p>A comprehensive guide to building modern Android UIs with Jetpack Compose...</p>",
-            categories: ["Android", "Compose", "Kotlin"],
-            link: "#"
-        },
-        {
-            title: "Mastering Kotlin Coroutines",
-            pubDate: "2023-08-22",
-            thumbnail: "assets/img/blog-2.jpg",
-            description: "<p>Learn how to handle asynchronous operations efficiently using Kotlin Coroutines in your Android applications...</p>",
-            categories: ["Kotlin", "Coroutines", "Async"],
-            link: "#"
-        },
-        {
-            title: "Clean Architecture in Android",
-            pubDate: "2023-05-10",
-            thumbnail: "assets/img/blog-3.jpg",
-            description: "<p>Implementing Clean Architecture principles to build scalable and maintainable Android applications...</p>",
-            categories: ["Architecture", "Android", "Design Patterns"],
-            link: "#"
-        }
-    ];
+    const profileUrl = 'https://medium.com/@Jaypatelbond';
+
+    // Escape feed text before inserting into the page
+    const escapeHtml = (str = '') => String(str).replace(/[&<>"']/g, c => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[c]));
+    const stripHtml = (html = '') => {
+        const div = document.createElement('div');
+        div.innerHTML = html;
+        return (div.textContent || '').replace(/\s+/g, ' ').trim();
+    };
+    const safeUrl = (url = '') => /^https:\/\//i.test(url) ? url : '';
+
+    // Shown when the feed can't be loaded: no fake articles, just a link to Medium
+    const renderFallback = () => {
+        blogContainer.innerHTML = `
+            <div class="blog__loading">
+                <p>Couldn't load the latest articles right now.</p>
+                <a href="${profileUrl}" target="_blank" rel="noopener noreferrer" class="btn btn--outline">
+                    <i class='bx bxl-medium' aria-hidden="true"></i> Read them on Medium
+                </a>
+            </div>`;
+    };
 
     const renderBlogs = (items) => {
         blogContainer.innerHTML = '';
@@ -451,56 +461,60 @@ window.addEventListener('load', () => {
         // Take only the first 3 blogs
         const recentItems = items.slice(0, 3);
         
-        recentItems.forEach((item, index) => {
-            // Extract excerpt from description
-            let excerpt = '';
-            const pMatch = item.description.match(/<p>(.*?)<\/p>/);
-            if (pMatch && pMatch[1]) {
-                excerpt = pMatch[1].replace(/<[^>]*>?/gm, '').substring(0, 100) + '...';
-            } else {
-                excerpt = item.description.replace(/<[^>]*>?/gm, '').substring(0, 100) + '...';
-            }
+        recentItems.forEach((item) => {
+            const fullText = stripHtml(item.content || item.description);
+            // Use the first real paragraph so image captions don't leak into the excerpt
+            const doc = new DOMParser().parseFromString(item.description || '', 'text/html');
+            const firstPara = [...doc.querySelectorAll('p')].map(p => p.textContent.trim()).find(t => t.length > 40);
+            const excerpt = escapeHtml((firstPara || fullText).substring(0, 100)) + '...';
+            const minutes = Math.max(1, Math.round(fullText.split(' ').length / 225));
 
-            // Format date
-            const pubDate = new Date(item.pubDate);
-            const formattedDate = pubDate.toLocaleDateString('en-US', {
+            // Format date (rss2json returns "YYYY-MM-DD HH:MM:SS")
+            const pubDate = new Date(String(item.pubDate).replace(' ', 'T'));
+            const formattedDate = isNaN(pubDate) ? '' : pubDate.toLocaleDateString('en-US', {
                 year: 'numeric',
                 month: 'short',
                 day: 'numeric'
             });
 
             // Generate tags HTML
-            const tagsHtml = item.categories.slice(0, 3).map(tag => 
-                `<span class="blog__tag">${tag}</span>`
+            const tagsHtml = (item.categories || []).slice(0, 3).map(tag =>
+                `<span class="blog__tag">${escapeHtml(tag)}</span>`
             ).join('');
 
-            const articleHtml = `
-                <article class="blog__card animate-on-scroll">
+            const title = escapeHtml(item.title);
+            const link = escapeHtml(safeUrl(item.link) || profileUrl);
+            const thumb = safeUrl(item.thumbnail);
+            const imageHtml = thumb ? `
                     <div class="blog__image-container">
-                        <img src="${item.thumbnail}" alt="${item.title}" class="blog__image" onerror="this.src='assets/img/blog-placeholder.jpg'">
+                        <img src="${escapeHtml(thumb)}" alt="" class="blog__image" loading="lazy" onerror="this.parentElement.remove()">
                         <div class="blog__image-overlay"></div>
-                    </div>
+                    </div>` : '';
+
+            const articleHtml = `
+                <article class="blog__card animate-on-scroll">${imageHtml}
                     <div class="blog__content">
                         <div class="blog__meta">
-                            <span class="blog__date"><i class='bx bx-calendar'></i> ${formattedDate}</span>
-                            <span class="blog__read-time"><i class='bx bx-time-five'></i> 5 min read</span>
+                            <span class="blog__date"><i class='bx bx-calendar' aria-hidden="true"></i> ${formattedDate}</span>
+                            <span class="blog__read-time"><i class='bx bx-time-five' aria-hidden="true"></i> ${minutes} min read</span>
                         </div>
-                        <h3 class="blog__title">${item.title}</h3>
+                        <h3 class="blog__title">${title}</h3>
                         <p class="blog__excerpt">${excerpt}</p>
                         <div class="blog__tags">${tagsHtml}</div>
                         <div class="blog__footer">
-                            <span class="blog__claps"><i class='bx bx-heart'></i><span>Medium</span></span>
-                            <a href="${item.link}" target="_blank" rel="noopener noreferrer" class="blog__link">Read More <i class='bx bx-right-arrow-alt'></i></a>
+                            <span class="blog__claps"><i class='bx bxl-medium' aria-hidden="true"></i><span>Medium</span></span>
+                            <a href="${link}" target="_blank" rel="noopener noreferrer" class="blog__link" aria-label="Read ${title} on Medium">Read More <i class='bx bx-right-arrow-alt' aria-hidden="true"></i></a>
                         </div>
                     </div>
                 </article>
             `;
             
-            blogContainer.innerHTML += articleHtml;
+            blogContainer.insertAdjacentHTML('beforeend', articleHtml);
         });
 
         // Apply animations to newly created blog cards
         const { animate, inView } = window.Motion || {};
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
         
         if (inView && animate) {
             const blogCards = document.querySelectorAll('.blog__card');
@@ -539,14 +553,14 @@ window.addEventListener('load', () => {
     fetch(apiUrl)
         .then(response => response.json())
         .then(data => {
-            if (data.status === 'ok' && data.items.length > 0) {
+            if (data.status === 'ok' && Array.isArray(data.items) && data.items.length > 0) {
                 renderBlogs(data.items);
             } else {
-                renderBlogs(fallbackBlogs);
+                renderFallback();
             }
         })
         .catch(error => {
             console.error('Error fetching blogs:', error);
-            renderBlogs(fallbackBlogs);
+            renderFallback();
         });
 });
